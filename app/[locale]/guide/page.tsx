@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import GuideNextSteps from '@/components/guide/GuideNextSteps';
 import GuideCard from '@/components/guide/GuideCard';
 import JsonLd from '@/components/guide/JsonLd';
 import { GUIDE_ARTICLES, GUIDE_LOCALES, isGuideLocale } from '@/lib/guides';
@@ -79,13 +80,7 @@ export default async function GuideHubPage({ params }: { params: Promise<{ local
             ))}
           </div>
 
-          <section className="mt-16 rounded-2xl bg-gradient-to-br from-primary-50 via-surface to-secondary-50 p-8 text-center">
-            <h2 className="text-2xl font-bold text-text-primary">{t('cta.title')}</h2>
-            <p className="mt-3 text-text-secondary">{t('cta.description')}</p>
-            <Link href={`/${locale}/research`} className="mt-6 inline-flex rounded-lg bg-accent px-6 py-3 font-medium text-accent-foreground hover:bg-primary-700">
-              {t('cta.button')}
-            </Link>
-          </section>
+          <GuideNextSteps locale={locale} />
         </div>
       </main>
       <Footer />

@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/routing';
 import { useState, useRef, useEffect } from 'react';
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ compact = false }: { compact?: boolean } = {}) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -22,13 +22,13 @@ export default function LanguageSwitcher() {
   const currentLanguage = languages.find(lang => lang.code === locale) || languages[0];
 
   const handleLanguageChange = (newLocale: string) => {
-    // If the user selects the current language while logged in, go to dashboard
-    if (isLoggedIn && newLocale === locale) {
-      router.replace('/home', { locale: newLocale });
-    } else if (isLoggedIn && pathname === '/') {
-      router.replace('/home', { locale: newLocale });
+    const goHome = isLoggedIn && (newLocale === locale || pathname === '/');
+    if (compact) {
+      // Load the localized document with its theme script and guide structured data.
+      const path = goHome ? '/home' : pathname === '/' ? '' : pathname;
+      window.location.replace(`/${newLocale}${path}${goHome ? '' : window.location.hash}`);
     } else {
-      router.replace(pathname, { locale: newLocale });
+      router.replace(goHome ? '/home' : pathname, { locale: newLocale });
     }
     setIsOpen(false);
   };
@@ -68,12 +68,17 @@ export default function LanguageSwitcher() {
     <div className="relative shrink-0" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-text-secondary bg-surface border border-border rounded-lg hover:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors whitespace-nowrap"
+        aria-label={compact ? currentLanguage.name : undefined}
+        className={compact ? 'flex items-center gap-1 px-2 py-3 text-sm font-semibold uppercase' : 'flex items-center gap-2 px-4 py-2 text-sm font-medium text-text-secondary bg-surface border border-border rounded-lg hover:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors whitespace-nowrap'}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        <span className="text-lg shrink-0">{currentLanguage.flag}</span>
-        <span className="whitespace-nowrap">{currentLanguage.name}</span>
+        {compact ? locale : (
+          <>
+            <span className="text-lg shrink-0">{currentLanguage.flag}</span>
+            <span className="whitespace-nowrap">{currentLanguage.name}</span>
+          </>
+        )}
         <svg
           className={`w-4 h-4 ml-1 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -85,7 +90,7 @@ export default function LanguageSwitcher() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-surface border border-border rounded-lg shadow-lg z-50">
+        <div className={`absolute ${compact ? 'left-1/2 -translate-x-1/2' : 'right-0'} mt-2 w-48 bg-surface border border-border rounded-lg shadow-lg z-50`}>
           <div className="py-1">
             {languages.map((language) => (
               <button

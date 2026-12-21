@@ -11,9 +11,9 @@ export const generateMetadata = generatePageMetadata;
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-app">
+    <div className="min-h-screen bg-[#faf9f4] text-[#153e37]">
       <Header />
-      <main>
+      <main className="pt-[72px]">
         <HeroSection />
         <FeaturesSection />
         <ProcessSection />
