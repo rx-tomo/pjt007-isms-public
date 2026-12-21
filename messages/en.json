@@ -1151,28 +1151,96 @@
   },
   "landing": {
     "hero": {
-      "metaTitle": "Tom | Security and AI-assisted development | Riscala AI",
-      "keywords": "Tom, ISMS, information security, AI-assisted development, business software, Riscala AI",
-      "subtitle": "Tom helps small businesses improve security practices and design and prototype software with AI. Explore Riscala AI and try the ISMS demo.",
-      "title": "Security and",
-      "titleHighlight": "AI development",
-      "description": "I’m Tom. I work with small business owners and IT teams to improve security practices and turn everyday workflows into working prototypes with AI.",
-      "cta": "Get in touch",
-      "work": "Explore the case study"
+      "title": "Riscala AI",
+      "titleHighlight": "for ISMS",
+      "subtitle": "A public demo connecting ISMS documents, assets, risks and audits. Explore the implementation with fictional data.",
+      "description": "An ISMS operations platform for ISO/IEC 27001 preparation and ongoing operation, connecting documents, information assets, risks, controls, audits, corrective actions, management reviews, and evidence exports.",
+      "publicNote": "This research and evaluation demo does not accept real user registration or commercial contracts. Data resets daily. Do not enter personal or confidential business information. AI primarily describes the development approach; live AI assistance with real data is not promised.",
+      "cta": {
+        "startTrial": "Start 14-Day Free Trial",
+        "watchDemo": "Watch Demo",
+        "trial": "Start 14-Day Free Trial",
+        "features": "View Features",
+        "newCertification": "New Certification",
+        "ongoingOperation": "Already Certified"
+      },
+      "trustIndicators": {
+        "secureEnvironment": "Build in Public",
+        "companiesDeployed": "Source-available",
+        "customerSatisfaction": "Demo resets every 24 hours"
+      },
+      "badge": "Supports ISO/IEC 27001:2022 compliance",
+      "demo": {
+        "constructionProgress": "Construction Progress",
+        "approvedDocuments": "Approved Documents",
+        "daysUntilAudit": "Days Until Next Audit",
+        "daysUntilAuditValue": "45 days"
+      },
+      "screenshots": {
+        "sceneLabel": "Scene {current} / {total}",
+        "previous": "Previous scene",
+        "next": "Next scene",
+        "goToScene": "Show scene {index}",
+        "dashboard": {
+          "title": "A single view of operations",
+          "description": "After login, review the active role, plan, pending approvals, audits, tasks, and unresolved risks from one starting point."
+        },
+        "risks": {
+          "title": "Risk register and matrix",
+          "description": "Search and filter risks, import CSV files, export Excel/PDF reports, and understand the whole picture through an impact and likelihood matrix."
+        },
+        "documents": {
+          "title": "Document workflow",
+          "description": "Manage draft, in-review, and approved ISMS documents, with Word/PDF exports and version history."
+        },
+        "audit": {
+          "title": "Audit and corrective action tracking",
+          "description": "Track audit plans, checklist completion, nonconformities, corrective actions, and follow-up status in one workflow."
+        },
+        "submission": {
+          "title": "Submission readiness package",
+          "description": "Collect scope, organization, documents, assets, risks, and operating evidence before review, while surfacing missing or pending items."
+        }
+      },
+      "previewNotes": {
+        "operations": {
+          "title": "From preparation to ongoing operation",
+          "body": "Track initial certification preparation and annual post-certification operations in one application."
+        },
+        "outputs": {
+          "title": "Excel / Word / PDF outputs",
+          "body": "The design avoids SaaS lock-in by exporting registers and documents into usable local formats."
+        },
+        "public": {
+          "title": "Published code and contact",
+          "body": "Review the implementation in the public repository and contact us about use, adoption, or collaboration."
+        }
+      },
+      "demoButton": "Try the public demo",
+      "demoSafety": "The public demo resets daily. Use fictional data only."
     },
     "features": {
-      "title": "How I can help",
-      "security": {
-        "title": "Security and ISMS",
-        "body": "Do you spend every audit tracking down records? I help map who checks access rights and approves documents, and where to keep the evidence."
-      },
-      "ai": {
-        "title": "Building with AI",
-        "body": "Which parts of development can AI handle? We pick one workflow, write instructions for AI, and decide what to prototype and what people need to verify."
-      },
-      "systems": {
-        "title": "Workflow and system design",
-        "body": "When approvals stall between spreadsheets and email, I trace the handoffs with your team and design screens that make the next action clear."
+      "title": "Explore the current demo",
+      "subtitle": "Try document, risk, task and audit workflows in a fictional organization",
+      "learnMore": "Learn more",
+      "allFeatures": "For evaluation; certification is not guaranteed",
+      "list": {
+        "documentManagement": {
+          "title": "Smart Document Management",
+          "description": "Stay up-to-date with ISMS document templates and version control. Export to Word/Excel formats available."
+        },
+        "riskAssessment": {
+          "title": "Intuitive Risk Assessment",
+          "description": "Review assessments and treatments in the risk register and matrix."
+        },
+        "taskManagement": {
+          "title": "Task Automation",
+          "description": "Inspect owners, deadlines and progress, and try task management with fictional data."
+        },
+        "auditSupport": {
+          "title": "Audit Support",
+          "description": "Streamline audit preparation with ISO27001 requirement checklists."
+        }
       }
     },
     "pricing": {
@@ -1254,67 +1322,99 @@
       }
     },
     "process": {
-      "label": "A project by Tom",
-      "intro": "I built this application with AI to explore how an information security management system (ISMS) can support document approvals and audit follow-up.",
-      "question": "Does removing access close the case?",
-      "decision": "Imagine someone changes roles but keeps their old access. You can revoke it today. The next review tells you whether the fix lasted. When designing a screen with AI, I ask who will verify that outcome and what evidence they need.",
-      "guide": "Read the corrective action example",
-      "article": "Read my design notes on X (Japanese)",
-      "demo": "Try the public demo",
-      "source": "View code on GitHub",
-      "note": "The shared demo resets daily. Use fictional data only.",
-      "expand": "Open the full screenshot in a new tab",
-      "previous": "Previous screenshot",
-      "next": "Next screenshot",
-      "audit": "Audit and corrective action",
-      "risks": "Risk register",
-      "documents": "Document approval",
-      "dashboard": "Dashboard",
-      "submission": "Audit preparation"
-    },
-    "faq": {
-      "title": "Common questions",
-      "first": {
-        "question": "What should I prepare?",
-        "answer": "Tell me who is having trouble with one task and why. No specifications or internal documents are needed. We’ll map the current steps and what you want to change."
+      "title": "How to explore the public demo",
+      "subtitle": "Explore the current implementation without registration, then read relevant guides",
+      "support": "Do not enter personal or confidential business information",
+      "step1": {
+        "title": "Choose a fictional organization and role",
+        "time": "No registration",
+        "description": "Use “Try the public demo” to sign in with a prepared organization and user."
       },
-      "fees": {
-        "question": "How do we agree on fees and next steps?",
-        "answer": "We start with your needs. I can propose ongoing advice, design support or a prototype. We agree on scope, deliverables and fees before paid work begins."
+      "step2": {
+        "title": "Try the workflows",
+        "time": "Evaluate with fictional data",
+        "description": "Inspect documents, assets, risks and audits. Demo data is shared and resets daily; use it only for evaluation."
       },
-      "scope": {
-        "question": "Do we need to adopt Riscala?",
-        "answer": "No. Riscala illustrates my design and development approach. We can work with the tools and processes your team already uses."
+      "step3": {
+        "title": "Read guides or join research",
+        "time": "Participation is optional",
+        "description": "Read the practical guides. The five-question self-check and public GitHub research form are optional."
       }
     },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "items": {
+        "q1": {
+          "question": "Can I register or use this commercially?",
+          "answer": "The public demo is for research and evaluation. Real registration and commercial contracts are unavailable; pricing and support terms are undecided."
+        },
+        "q2": {
+          "question": "What can I try in the demo?",
+          "answer": "Use prepared fictional organizations and roles to explore documents, assets, risks and audits. Data is shared and resets daily. Do not enter personal or confidential business information."
+        },
+        "q3": {
+          "question": "Does AI automatically obtain certification?",
+          "answer": "AI primarily refers to AI-driven development. Live AI assistance with real data, certification and audit outcomes are not guaranteed."
+        },
+        "q4": {
+          "question": "How do guides, self-check and research differ?",
+          "answer": "Guides provide general practical information. The five-question self-check gives a broad starting point. Only interested participants continue to the public GitHub form; no internal company information is needed."
+        }
+      },
+      "stillHaveQuestions": "Still have questions?",
+      "contactSupport": "Contact our support team"
+    },
     "cta": {
-      "title": "Get in touch",
-      "steps": "Open my X profile (@Igniter1005) and send a direct message. Start with a short description of one task your team finds difficult.",
-      "profile": "Open my X profile",
-      "exampleLabel": "Example first message",
-      "example": "“We review access rights in a spreadsheet. Checks get missed when people change roles. Could we map the process and prototype a better way?”",
-      "privacy": "Please omit company names, personal information, confidential material and vulnerability details. A general outline is enough.",
-      "research": "Try the ISMS self-assessment"
+      "title": "Try the current public demo",
+      "subtitle": "Use fictional seeded data to inspect the current screens, workflows, and exports of the ISMS support application.",
+      "button": "Demo login",
+      "noCredit": "No signup or credit card required",
+      "noSetupFee": "Seeded fictional data",
+      "cancelAnytime": "Resets every 24 hours",
+      "support247": "Feedback welcome on GitHub",
+      "demoResetExplanation": "The demo site already includes fictional companies and fictional users that belong to those companies. Choose a tenant and user that matches the usage scene you want to inspect, then freely try the screens and save changes. Entered data is not intended to be retained and is automatically reset to the seed state every 24 hours.",
+      "researchTitle": "Join the ISMS research pathway",
+      "researchDescription": "Use a five-question self-check to orient yourself, then, if you wish, share your interest in a research interview through a public GitHub form.",
+      "researchButton": "Open the research self-check",
+      "researchNote": "Answers are not sent by this app. A GitHub submission is public and associated with the submitting GitHub account."
     },
     "footer": {
-      "overview": "About Riscala",
-      "issue": "Report an issue or suggest a change (public on GitHub)"
+      "tagline": "A public research and evaluation demo for ISMS workflows",
+      "product": {
+        "title": "Product",
+        "features": "Features",
+        "pricing": "Pricing",
+        "demo": "Demo",
+        "source": "Public GitHub repository",
+        "publicOverview": "Public overview",
+        "guide": "Guide"
+      },
+      "company": {
+        "title": "Public project",
+        "about": "About Us",
+        "contact": "Contact",
+        "feedback": "Public feedback on GitHub",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service"
+      },
+      "support": {
+        "title": "Guides and research",
+        "help": "Help Center",
+        "docs": "Documentation",
+        "status": "System Status"
+      },
+      "copyright": "© 2025 Riscala AI for ISMS. All rights reserved.",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfService": "Terms of Service",
+      "cookiePolicy": "Cookie Policy"
     },
     "publicFeedbackNotice": "GitHub posts are public and linked to your account. Do not post personal information, confidential business information or security vulnerabilities. See SECURITY.md in the repository for security reporting.",
-    "nav": {
-      "home": "Tom’s home page",
-      "menu": "Menu",
-      "services": "Services",
-      "work": "Case study",
-      "guide": "ISMS guides",
-      "faq": "FAQ",
-      "contact": "Contact",
-      "login": "Sign in",
-      "demo": "Try the demo"
-    },
-    "guide": {
-      "title": "How would this work in your organization?",
-      "body": "Talk to Tom about improving a security workflow or prototyping an application with AI."
+    "contact": {
+      "label": "Contact",
+      "title": "Discuss ISMS operations or AI-assisted development",
+      "body": "Tom, the developer of Riscala, offers advice on security and ISMS operations, AI-assisted development and business software design. Send a brief description of your challenge by direct message on X.",
+      "profile": "Open X profile",
+      "note": "Please omit personal data, confidential information and vulnerability details."
     }
   },
   "research": {

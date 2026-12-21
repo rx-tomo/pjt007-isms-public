@@ -1,51 +1,150 @@
 'use client';
 
+import { useTranslations, useLocale } from 'next-intl';
+import { useState } from 'react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { PUBLIC_REPOSITORY_ISSUES_URL, PUBLIC_REPOSITORY_URL } from '@/lib/publicLinks';
 
 export default function Header() {
-  const t = useTranslations('landing.nav');
+  const t = useTranslations();
   const locale = useLocale();
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const home = `/${locale}`;
-  const links = [
-    ['services', '#services'], ['work', '#features'], ['guide', '/guide'], ['faq', '#faq'],
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const navItems = [
+    { key: 'features', href: `/${locale}#features` },
+    { key: 'guide', href: `/${locale}/guide` },
+    { key: 'faq', href: `/${locale}#faq` }
   ];
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 border-b border-[#153e37]/15 bg-[#faf9f4] text-[#153e37]"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-    >
-      <div className="mx-auto flex h-[72px] max-w-[1232px] items-center justify-between gap-2 px-4 sm:px-8">
-        <Link href={home} onClick={() => setOpen(false)} aria-label={t('home')} className="flex items-center gap-2">
-          <span className="font-serif text-[36px] font-bold leading-none tracking-[-0.075em]">Tom<span className="text-[#ce552e]">.</span></span>
-        </Link>
-        <nav id="site-menu" aria-label={t('menu')} className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full max-h-[80vh] flex-col overflow-auto border-b border-[#153e37]/15 bg-[#faf9f4] px-6 py-3 text-sm font-semibold lg:static lg:ml-auto lg:mr-6 lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:p-0`}>
-          {links.map(([key, path]) => (
-            <a key={key} href={home + path} onClick={() => setOpen(false)} className="px-1 py-3 hover:underline hover:underline-offset-4">{t(key)}</a>
-          ))}
-          <Link href={`${home}/dev-login`} onClick={() => setOpen(false)} className="py-3 lg:hidden">{t('demo')}</Link>
-        </nav>
-        <div className="flex items-center gap-1 sm:gap-4">
-          <LanguageSwitcher compact />
-          <a href={`${home}#contact`} onClick={() => setOpen(false)} className="rounded-full bg-[#124e43] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0a382f] sm:px-5">
-            {t('contact')} <span aria-hidden="true">↘</span>
-          </a>
-          <button ref={toggle} onClick={() => setOpen(!open)} aria-label={t('menu')} aria-expanded={open} aria-controls="site-menu" className="p-2 lg:hidden">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d={open ? 'M4 4L20 20M4 20L20 4' : 'M2 6H22M2 12H22M2 18H22'} />
-            </svg>
-          </button>
+    <header className="fixed top-0 w-full border-b border-border bg-surface/95 backdrop-blur-sm shadow-sm z-50">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link href={`/${locale}`} className="flex items-center gap-2 shrink-0">
+            <div className="hidden min-[370px]:flex w-8 h-8 sm:w-10 sm:h-10 bg-accent rounded-lg items-center justify-center shrink-0">
+              <svg className="w-6 h-6 text-accent-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span className="hidden sm:inline text-xl font-bold text-text-primary whitespace-nowrap">{t('common.appName')}</span>
+            <span className="text-base font-bold text-text-primary sm:hidden">Riscala AI</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden xl:flex items-center gap-6 lg:gap-8 whitespace-nowrap">
+            {navItems.map((item) => (
+              <a
+                key={item.key}
+                href={item.href}
+                className="text-text-secondary hover:text-accent transition-colors duration-200"
+              >
+                {t(`nav.${item.key}`)}
+              </a>
+            ))}
+            <a
+              href={PUBLIC_REPOSITORY_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden 2xl:inline text-text-secondary hover:text-accent transition-colors duration-200"
+            >
+              {t('common.publicLinks.source')}
+            </a>
+            <a
+              href={PUBLIC_REPOSITORY_ISSUES_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden 2xl:inline text-text-secondary hover:text-accent transition-colors duration-200"
+            >
+              {t('common.publicLinks.feedback')}
+            </a>
+          </nav>
+
+          {/* Right side items */}
+          <div className="flex items-center gap-1 sm:gap-3">
+            {/* Auth buttons */}
+            <div className="hidden md:flex items-center gap-3">
+              <Link
+                href={`/${locale}/dev-login`}
+                className="px-4 py-2 text-sm font-medium whitespace-nowrap text-accent-foreground bg-accent rounded-lg hover:bg-primary-700 transition-colors duration-200"
+              >
+                {t('landing.hero.demoButton')}
+              </Link>
+            </div>
+
+            <a href={`/${locale}#contact`} className="shrink-0 text-sm font-medium text-accent hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
+              {t('landing.contact.label')}
+            </a>
+            <LanguageSwitcher compact />
+
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="xl:hidden p-2 rounded-lg hover:bg-surface-elevated transition-colors duration-200 shrink-0"
+              aria-label="Toggle menu"
+            >
+              <svg
+                className="w-6 h-6 text-text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                {isMobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Navigation */}
+        {isMobileMenuOpen && (
+          <div className="xl:hidden py-4 border-t border-border">
+            <nav className="flex flex-col gap-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-text-secondary hover:text-accent transition-colors duration-200 py-2"
+                >
+                  {t(`nav.${item.key}`)}
+                </a>
+              ))}
+              <a
+                href={PUBLIC_REPOSITORY_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-text-secondary hover:text-accent transition-colors duration-200 py-2"
+              >
+                {t('common.publicLinks.source')}
+              </a>
+              <a
+                href={PUBLIC_REPOSITORY_ISSUES_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-text-secondary hover:text-accent transition-colors duration-200 py-2"
+              >
+                {t('common.publicLinks.feedback')}
+              </a>
+              {/* Auth links for mobile */}
+              <div className="flex flex-col gap-3 pt-4 border-t border-border">
+                <Link
+                  href={`/${locale}/dev-login`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full px-4 py-2 text-sm font-medium text-accent-foreground bg-accent rounded-lg hover:bg-primary-700 transition-colors duration-200 text-center"
+                >
+                  {t('landing.hero.demoButton')}
+                </Link>
+              </div>
+            </nav>
+          </div>
+        )}
       </div>
     </header>
   );
