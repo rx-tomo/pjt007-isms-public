@@ -1151,28 +1151,96 @@
   },
   "landing": {
     "hero": {
-      "metaTitle": "Tom｜信息安全与 AI 驱动开发咨询｜Riscala AI",
-      "keywords": "Tom, ISMS, 信息安全, AI 驱动开发, 业务系统, Riscala AI",
-      "subtitle": "Tom 为中小企业提供信息安全、AI 驱动开发和业务系统设计咨询。通过 Riscala AI 演示了解如何将 ISMS 工作流程转化为应用。",
-      "title": "信息安全与",
-      "titleHighlight": "AI 驱动开发咨询",
-      "description": "我是 Tom。我与中小企业经营者、IT 和数字化团队一起梳理 ISMS 工作流程，利用 AI 设计业务系统并制作原型。",
-      "cta": "联系咨询",
-      "work": "查看开发案例"
+      "title": "Riscala AI",
+      "titleHighlight": "for ISMS",
+      "subtitle": "连接ISMS文件、资产、风险与审核的公开演示。使用虚构数据体验操作并查看实现。",
+      "description": "面向 ISO/IEC 27001 准备与持续运行的 ISMS 运营平台，将文件、信息资产、风险、控制措施、审核、纠正措施、管理评审和证据导出连接在同一流程中。",
+      "publicNote": "本演示用于研究与评价，不接受真实用户注册或商业合同。数据每天重置。请勿输入个人或企业机密信息。AI主要指开发方式，不承诺提供使用真实数据的AI辅助服务。",
+      "cta": {
+        "startTrial": "14天免费试用",
+        "watchDemo": "观看演示",
+        "trial": "14天免费试用",
+        "features": "查看功能",
+        "newCertification": "首次申请认证",
+        "ongoingOperation": "已认证，持续运营中"
+      },
+      "trustIndicators": {
+        "secureEnvironment": "Build in Public",
+        "companiesDeployed": "Source-available",
+        "customerSatisfaction": "演示每24小时重置"
+      },
+      "badge": "支持ISO/IEC 27001:2022",
+      "demo": {
+        "constructionProgress": "构建进度",
+        "approvedDocuments": "已批准文件",
+        "daysUntilAudit": "距下次审核",
+        "daysUntilAuditValue": "45天"
+      },
+      "screenshots": {
+        "sceneLabel": "Scene {current} / {total}",
+        "previous": "上一场景",
+        "next": "下一场景",
+        "goToScene": "显示场景 {index}",
+        "dashboard": {
+          "title": "一屏掌握运行状态",
+          "description": "登录后可从一个入口查看当前角色、套餐、待审批、审核、任务和未处理风险。"
+        },
+        "risks": {
+          "title": "风险台账与矩阵",
+          "description": "支持风险搜索、筛选、CSV导入、Excel/PDF导出，并通过影响度与发生可能性的矩阵掌握整体情况。"
+        },
+        "documents": {
+          "title": "文件管理与审批流程",
+          "description": "管理ISMS文件的草稿、审核中与已批准状态，并支持Word/PDF导出和版本历史确认。"
+        },
+        "audit": {
+          "title": "审核与纠正措施进度",
+          "description": "在同一流程中跟踪审核计划、检查清单完成率、不符合项、纠正措施和跟进状态。"
+        },
+        "submission": {
+          "title": "审核准备资料包",
+          "description": "在内部评审前整理适用范围、组织体制、文件、资产、风险和运行证据，并识别不足或待确认项目。"
+        }
+      },
+      "previewNotes": {
+        "operations": {
+          "title": "从认证准备到持续运行",
+          "body": "在同一应用中跟踪首次认证准备和认证后的年度运行。"
+        },
+        "outputs": {
+          "title": "Excel / Word / PDF 导出",
+          "body": "通过可在本地使用的格式导出台账和文件，降低 SaaS 锁定。"
+        },
+        "public": {
+          "title": "公开代码与咨询入口",
+          "body": "可在公开仓库查看实现，并就使用、导入或协作进行咨询。"
+        }
+      },
+      "demoButton": "试用公开演示",
+      "demoSafety": "公开演示每天重置，请仅使用虚构数据。"
     },
     "features": {
-      "title": "咨询领域",
-      "security": {
-        "title": "信息安全与 ISMS",
-        "body": "每次审核都要四处找记录？我们可以从权限复核和文件审批入手，明确谁来检查、检查什么以及记录存在哪里。"
-      },
-      "ai": {
-        "title": "AI 驱动开发",
-        "body": "开发中哪些工作可以交给 AI？我们选取一个实际流程，确定如何向 AI 描述需求、如何制作原型，以及哪些结果需要人工核实。"
-      },
-      "systems": {
-        "title": "业务系统设计与改进",
-        "body": "申请或审批经常卡在表格和邮件之间？我们一起梳理交接环节，设计让负责人明确下一步操作的界面和流程。"
+      "title": "可在公开演示中查看的功能",
+      "subtitle": "在虚构组织中体验文件、风险、任务与审核流程",
+      "learnMore": "了解更多",
+      "allFeatures": "供评价使用，不保证获得认证",
+      "list": {
+        "documentManagement": {
+          "title": "智能文件管理",
+          "description": "通过ISMS文件模板与版本管理，始终保持文件最新状态，并支持导出为Word/Excel格式。"
+        },
+        "riskAssessment": {
+          "title": "直观的风险评估",
+          "description": "通过风险清单与矩阵查看评估和处置情况。"
+        },
+        "taskManagement": {
+          "title": "任务自动化",
+          "description": "查看负责人、期限与进度，使用虚构数据体验任务管理。"
+        },
+        "auditSupport": {
+          "title": "审核应对支持",
+          "description": "基于ISO27001要求的检查清单，高效完成审核准备。"
+        }
       }
     },
     "pricing": {
@@ -1254,67 +1322,99 @@
       }
     },
     "process": {
-      "label": "Tom 的开发案例",
-      "intro": "我与 AI 一起开发了这款应用，以信息安全管理体系（ISMS）为例，展示文件审批和审核后续处理的过程。",
-      "question": "撤销权限后，问题就解决了吗？",
-      "decision": "假设员工调岗后仍保留旧权限。今天就能撤销权限，但要等下次复核才能判断是否防止了问题再次发生。我与 AI 设计界面时，会考虑接下来由谁核实、需要哪些证据。",
-      "guide": "阅读纠正措施填写示例",
-      "article": "在 X 阅读设计思路（日语）",
-      "demo": "体验公开演示",
-      "source": "在 GitHub 查看代码",
-      "note": "公开演示环境由多人共用，每日重置。请仅使用虚构数据。",
-      "expand": "在新标签页查看大图",
-      "previous": "上一张截图",
-      "next": "下一张截图",
-      "audit": "审核与纠正措施",
-      "risks": "风险台账",
-      "documents": "文件审批",
-      "dashboard": "仪表盘",
-      "submission": "审核资料准备"
+      "title": "如何体验公开演示",
+      "subtitle": "无需注册即可查看当前实现，并阅读相关指南",
+      "support": "请勿输入个人或企业机密信息",
+      "step1": {
+        "title": "选择虚构组织与角色",
+        "time": "无需注册",
+        "description": "点击“试用公开演示”，使用预设组织与用户登录。"
+      },
+      "step2": {
+        "title": "体验操作流程",
+        "time": "使用虚构数据评价",
+        "description": "查看文件、资产、风险与审核。演示数据共享且每天重置，仅供评价使用。"
+      },
+      "step3": {
+        "title": "阅读指南或参与研究",
+        "time": "自愿参与",
+        "description": "阅读实务指南。五题自检与公开GitHub研究表单均为自愿选择。"
+      }
     },
     "faq": {
       "title": "常见问题",
-      "first": {
-        "question": "咨询前需要准备什么？",
-        "answer": "请举一个例子，说明谁在哪个工作环节遇到了困难。无需提供需求文档或内部资料。首次沟通时我们会一起梳理现有流程和改进目标。"
-      },
-      "fees": {
-        "question": "如何确定费用和后续安排？",
-        "answer": "了解需求后，我可以提供持续顾问服务、设计支持或原型开发方案。付费工作将在双方就范围、交付成果和费用达成一致后开始。"
-      },
-      "scope": {
-        "question": "必须使用 Riscala 才能咨询吗？",
-        "answer": "不需要。Riscala 用来展示我的设计和开发方法。我们也可以在您现有的工具和流程基础上进行改进。"
+      "stillHaveQuestions": "还有其他疑问吗？",
+      "contactSupport": "联系支持团队",
+      "items": {
+        "q1": {
+          "question": "可以注册或商用吗？",
+          "answer": "公开演示用于研究与评价，不接受真实注册或商业合同；价格与支持条款尚未确定。"
+        },
+        "q2": {
+          "question": "演示中可以体验什么？",
+          "answer": "通过预设虚构组织与角色体验文件、资产、风险与审核。数据共享且每天重置，请勿输入个人或企业机密信息。"
+        },
+        "q3": {
+          "question": "AI会自动帮助取得认证吗？",
+          "answer": "AI主要指AI驱动开发。不保证提供使用真实数据的AI辅助服务，也不保证认证或审核结果。"
+        },
+        "q4": {
+          "question": "指南、自检与研究参与有什么区别？",
+          "answer": "指南提供一般实务信息。五题自检概括准备情况。仅有意参与者前往公开GitHub表单，无需公开公司内部信息。"
+        }
       }
     },
     "cta": {
-      "title": "联系咨询",
-      "steps": "请打开我的 X 个人主页（@Igniter1005），通过私信简要介绍一个困扰您团队的工作环节。",
-      "profile": "打开 X 个人主页",
-      "exampleLabel": "私信示例",
-      "example": "“我们用表格复核权限。人员交接时容易漏查，希望重新梳理流程并制作原型。”",
-      "privacy": "请勿发送公司名称、个人信息、机密资料或漏洞细节，仅需概述情况。",
-      "research": "尝试 ISMS 自测"
+      "title": "可以在公开演示中查看当前实现",
+      "subtitle": "使用虚构的种子数据，试用 ISMS 支援应用当前的画面、流程和导出功能。",
+      "button": "演示登录",
+      "noCredit": "无需注册或登记信用卡",
+      "noSetupFee": "使用虚构种子数据",
+      "cancelAnytime": "每24小时重置",
+      "support247": "欢迎在 GitHub 反馈",
+      "demoResetExplanation": "演示站点已预先登记虚构企业以及属于这些企业的虚构用户。请选择接近想确认的使用场景的租户和用户，即可登录并自由操作画面、保存内容。输入内容不以长期保留为前提，并会每24小时自动恢复到初始数据。",
+      "researchTitle": "参与ISMS研究路径",
+      "researchDescription": "通过5个问题的自检了解当前情况；如果愿意，也可以通过公开GitHub表单表达参加研究访谈的意向。",
+      "researchButton": "查看研究自检",
+      "researchNote": "回答不会由此应用发送。通过GitHub提交后，内容会公开，并与提交者的GitHub账号关联。"
     },
     "footer": {
-      "overview": "Riscala 简介",
-      "issue": "问题反馈与改进建议（在 GitHub 公开）"
+      "tagline": "用于ISMS流程研究与评价的公开演示",
+      "product": {
+        "title": "产品",
+        "features": "功能",
+        "pricing": "价格",
+        "demo": "演示",
+        "source": "GitHub公开仓库",
+        "publicOverview": "公开版概要",
+        "guide": "指南"
+      },
+      "company": {
+        "title": "公开项目",
+        "about": "公司简介",
+        "contact": "联系我们",
+        "feedback": "在GitHub公开反馈",
+        "privacy": "隐私政策",
+        "terms": "服务条款"
+      },
+      "support": {
+        "title": "指南与研究",
+        "help": "帮助中心",
+        "docs": "文档",
+        "status": "系统状态"
+      },
+      "copyright": "© 2025 Riscala AI for ISMS. All rights reserved.",
+      "privacyPolicy": "隐私政策",
+      "termsOfService": "服务条款",
+      "cookiePolicy": "Cookie政策"
     },
     "publicFeedbackNotice": "GitHub投稿会公开并关联您的账户。请勿公开个人信息、企业机密或安全漏洞。安全报告请参阅仓库中的SECURITY.md。",
-    "nav": {
-      "home": "Tom 的首页",
-      "menu": "菜单",
-      "services": "咨询领域",
-      "work": "开发案例",
-      "guide": "ISMS 实务指南",
-      "faq": "常见问题",
-      "contact": "联系我",
-      "login": "登录",
-      "demo": "体验演示"
-    },
-    "guide": {
-      "title": "如何将这些方法用于自己的团队？",
-      "body": "如需改进信息安全流程或借助 AI 开发业务原型，可以联系 Tom。"
+    "contact": {
+      "label": "咨询",
+      "title": "咨询 ISMS 运营与 AI 驱动开发",
+      "body": "Riscala 开发者 Tom 提供信息安全与 ISMS 运营、AI 驱动开发和业务系统设计与改进方面的咨询。请通过 X 私信简述您的问题。",
+      "profile": "打开 X 个人主页",
+      "note": "请勿发送个人信息、机密资料或漏洞详情。"
     }
   },
   "research": {
