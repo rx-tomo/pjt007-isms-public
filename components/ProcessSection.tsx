@@ -1,106 +1,63 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { CORRECTIVE_ACTION_ARTICLE_URL, PUBLIC_REPOSITORY_URL } from '@/lib/publicLinks';
+
+const scenes = [
+  ['audit', 'audit-workflow'],
+  ['risks', 'risk-register'],
+  ['documents', 'documents-workflow'],
+  ['dashboard', 'dashboard-home'],
+  ['submission', 'submission-bundle'],
+];
 
 export default function ProcessSection() {
-  const t = useTranslations();
-
-  const steps = [
-    {
-      number: '01',
-      key: 'step1',
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-        </svg>
-      )
-    },
-    {
-      number: '02',
-      key: 'step2',
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-      )
-    },
-    {
-      number: '03',
-      key: 'step3',
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-        </svg>
-      )
-    }
-  ];
+  const t = useTranslations('landing.process');
+  const locale = useLocale();
+  const [index, setIndex] = useState(0);
+  const [key, image] = scenes[index];
+  const src = `/landing/${image}.png`;
 
   return (
-    <section className="py-20 bg-surface">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-text-primary mb-4">
-            {t('landing.process.title')}
-          </h2>
-          <p className="text-xl text-text-secondary">
-            {t('landing.process.subtitle')}
-          </p>
+    <section id="features" className="mx-auto grid max-w-[1232px] scroll-mt-[72px] items-center gap-10 px-6 py-16 sm:px-8 lg:grid-cols-[4fr_5fr] lg:gap-16 lg:py-24">
+      <div>
+        <p className="mb-3 font-semibold text-[#aa421c]">{t('label')}</p>
+        <h2 className="font-serif text-[clamp(1.7rem,8.1vw,3rem)] font-bold leading-tight tracking-tight">Riscala AI for ISMS</h2>
+        <p className="mt-6 leading-8">{t('intro')}</p>
+        <h3 className="mt-6 text-xl font-bold">{t('question')}</h3>
+        <p className="mt-3 leading-8">{t('decision')}</p>
+        <div className="mt-5 flex flex-col items-start gap-3 text-sm font-semibold underline decoration-[#70988b] underline-offset-4">
+          <a href={`/${locale}/guide/isms-corrective-action-example`}>{t('guide')} →</a>
+          <a href={CORRECTIVE_ACTION_ARTICLE_URL} target="_blank" rel="noreferrer">{t('article')} ↗</a>
         </div>
-
-        <div className="max-w-5xl mx-auto">
-          <div className="relative">
-            {/* Connection line */}
-            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-blue-200 transform -translate-y-1/2 hidden lg:block" />
-
-            <div className="grid lg:grid-cols-3 gap-8 relative">
-              {steps.map((step, index) => (
-                <div key={step.key} className="relative">
-                  {/* Mobile connection line */}
-                  {index < steps.length - 1 && (
-                    <div className="absolute top-24 left-1/2 w-0.5 h-16 bg-gradient-to-b from-blue-400 to-blue-200 transform -translate-x-1/2 lg:hidden" />
-                  )}
-
-                  <div className="text-center">
-                    {/* Step number */}
-                    <div className="relative inline-flex items-center justify-center w-20 h-20 bg-surface rounded-full shadow-lg border-4 border-blue-100 mb-6 group hover:border-blue-400 transition-colors duration-300">
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      <div className="relative text-blue-600 group-hover:text-white transition-colors duration-300">
-                        {step.icon}
-                      </div>
-                    </div>
-
-                    {/* Step content */}
-                    <div className="bg-surface-elevated rounded-xl p-6 hover:shadow-lg transition-shadow duration-300">
-                      <div className="text-sm font-semibold text-blue-600 mb-2">
-                        STEP {step.number}
-                      </div>
-                      <h3 className="text-xl font-semibold text-text-primary mb-2">
-                        {t(`landing.process.${step.key}.title`)}
-                      </h3>
-                      <div className="text-sm font-medium text-text-muted mb-3">
-                        {t(`landing.process.${step.key}.time`)}
-                      </div>
-                      <p className="text-text-secondary">
-                        {t(`landing.process.${step.key}.description`)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Additional info */}
-          <div className="mt-16 text-center">
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-50 rounded-full text-blue-700 font-medium">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-              </svg>
-              <span>{t('landing.process.support')}</span>
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap items-center gap-5 text-sm font-semibold">
+          <Link href={`/${locale}/dev-login`} className="rounded-full bg-[#124e43] px-5 py-3 text-white hover:bg-[#0a382f]">{t('demo')} →</Link>
+          <a href={PUBLIC_REPOSITORY_URL} target="_blank" rel="noreferrer" className="hover:underline">{t('source')} ↗</a>
         </div>
+        <p className="mt-4 text-sm leading-6 text-[#47665e]">{t('note')}</p>
       </div>
+      <figure className="min-w-0">
+        <a href={src} target="_blank" rel="noreferrer" aria-label={t('expand')} className="block cursor-zoom-in overflow-hidden rounded-xl border border-[#153e37]/20 shadow-lg">
+          <Image src={src} width={1440} height={980} sizes="(min-width:1024px) 610px, 98vw" alt={t(key)} />
+        </a>
+        <figcaption className="mt-5 flex items-center justify-between gap-3">
+          <span aria-live="polite" className="text-sm font-medium">
+            <span className="mr-3 font-mono text-[#47665e]">{index + 1} / {scenes.length}</span>{t(key)}
+          </span>
+          <span className="flex gap-2">
+            {[-1, 1].map(step => (
+              <button key={step} type="button" aria-label={t(step === -1 ? 'previous' : 'next')}
+                className="h-11 w-11 rounded-full border border-[#153e37]/40 hover:bg-[#e1ede2]"
+                onClick={() => setIndex((current) => (current + step + scenes.length) % scenes.length)}>
+                {step === -1 ? '←' : '→'}
+              </button>
+            ))}
+          </span>
+        </figcaption>
+      </figure>
     </section>
   );
 }

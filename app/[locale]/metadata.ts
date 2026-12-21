@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { buildLanguageAlternates } from '@/lib/guides/site';
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'landing' });
 
-  const title = 'Riscala AI for ISMS - ' + t('hero.title');
+  const title = t('hero.metaTitle');
   const description = t('hero.subtitle');
   const siteUrl = getSiteUrl();
   const canonicalPath = `/${locale}`;
@@ -30,12 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(siteUrl),
     title,
     description,
-    keywords: locale === 'ja'
-      ? 'ISO27001, ISMS, 情報セキュリティ, 認証取得, クラウドサービス, リスク管理, 文書管理'
-      : locale === 'zh'
-        ? 'ISO27001, ISMS, 信息安全, 认证, 云服务, 风险管理, 文档管理'
-        : 'ISO27001, ISMS, Information Security, Certification, Cloud Service, Risk Management, Document Management',
-    authors: [{ name: 'Riscala AI for ISMS Team' }],
+    keywords: t('hero.keywords'),
+    authors: [{ name: 'Tom' }],
     openGraph: {
       title,
       description,
