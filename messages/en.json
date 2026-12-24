@@ -1515,6 +1515,16 @@
     "hubDescription": "Choose from six guides covering cost estimates, certification steps, risks, documents, Privacy Mark and Annex A.",
     "breadcrumbHome": "Home",
     "breadcrumbGuide": "Guide",
+    "practice": {
+      "documentsTitle": "Your first procedure and record for an access review",
+      "annexTitle": "How to document A.5.18 (access rights) in the SoA",
+      "documents": "The ISMS coordinator checks the current review procedure and who approved it using the <example>document control example</example>.",
+      "annex": "The ISMS coordinator considers former staff retaining access and records the reason for applying the control and its current status in the <example>Statement of Applicability</example>.",
+      "evidence": "The system operator matches users to access rights and records the date, scope and findings as <example>audit evidence</example>.",
+      "correction": "If the auditor finds a missing record, the operations lead documents the cause, action and due date using the <example>corrective action example</example>.",
+      "demo": "Explore corrective action in the public demo",
+      "notice": "Choose the organization administrator’s corrective action demo on the next screen. This demo is shared. Use fictional data only. Never enter personal or real business information."
+    },
     "toc": "Table of contents",
     "faq": "Frequently asked questions",
     "related": "Related articles",

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import GuideBlocks from '@/components/guide/GuideBlocks';
+import GuidePractice from '@/components/guide/GuidePractice';
+import { isDemoSurfaceAvailable } from '@/lib/demo/contract';
 import GuideCard from '@/components/guide/GuideCard';
 import JsonLd from '@/components/guide/JsonLd';
 import { getRelatedGuides } from '@/lib/guides';
@@ -109,6 +111,14 @@ export default async function GuideArticleView({ article, locale }: GuideArticle
             {t('updated')}: <time dateTime={article.updatedAt}>{article.updatedAt}</time>
           </p>
         </header>
+
+        {(article.slug === 'isms-required-documents' || article.slug === 'iso27001-annex-a-controls') && (
+          <GuidePractice
+            locale={locale}
+            source={article.slug === 'isms-required-documents' ? 'documents' : 'annex'}
+            demo={isDemoSurfaceAvailable()}
+          />
+        )}
 
         <TableOfContents article={article} locale={locale} label={t('toc')} />
 

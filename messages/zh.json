@@ -1515,6 +1515,16 @@
     "hubDescription": "从费用估算、认证步骤、风险、文件、隐私标志与附录A六篇指南中选择主题。",
     "breadcrumbHome": "首页",
     "breadcrumbGuide": "指南",
+    "practice": {
+      "documentsTitle": "从访问权限复核入手，准备一份程序和一份记录",
+      "annexTitle": "如何在适用性声明中填写 A.5.18（访问权限）",
+      "documents": "ISMS 事务局参考<example>文件控制示例</example>，核对复核程序的最新版本和批准人。",
+      "annex": "ISMS 事务局考虑员工离职后仍保留权限的风险，在<example>适用性声明</example>中写明采用该措施的理由和实施状态。",
+      "evidence": "运维人员核对用户和访问权限，记录复核日期、范围和结果，作为<example>审核证据</example>。",
+      "correction": "如果审核员发现记录缺失，运维负责人可参照<example>纠正措施示例</example>写明原因、措施和期限。",
+      "demo": "在公开演示中查看纠正流程",
+      "notice": "在下一页选择组织管理员的纠正演示。演示环境由多人共享，请只使用虚构信息，切勿输入个人信息或真实业务数据。"
+    },
     "toc": "目录",
     "faq": "常见问题",
     "related": "相关文章",

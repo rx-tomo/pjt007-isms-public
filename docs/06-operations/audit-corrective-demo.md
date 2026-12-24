@@ -8,6 +8,14 @@ After reviewing the result, record completion. Keep **次回点検で有効性�
 
 Data is shared and the configured daily reset recreates the starting scenario; another visitor may have progressed it. Current edits are not durable. The reset runs at 19:00 UTC (the hosting schedule may vary within the hour). A failed reset does not prove recreation occurred. Do not reset the shared demo merely to restart one evaluation.
 
+## From the guides
+
+The required documents and Annex A guides use access reviews to connect document control, audit evidence and corrective action. Follow the public demo link and choose the organization administrator’s corrective action scenario. Only use fictional data.
+
+![Access review example and demo link in the Japanese documentation guide](./guide-access-review.png)
+
+With analytics enabled, the guide records a view when a quarter of the example is visible (`guide_practice_view`) and a link activation (`guide_practice_click`). For a same-tab demo visit, `guide_demo_ready` means the specific start button is available. Only a successful scenario start followed by display of the seeded finding counts as `guide_demo_open`. This does not establish that a user completed the exercise. Attribution expires after five minutes or a page reload. The guide events use fixed labels and exclude form contents, names and record identifiers.
+
 ## Operator bootstrap
 
 The Start button first uses the existing fictional organization administrator session to insert missing scenario rows. It checks same-origin requests, demo availability, the exact fictional tenant, active admin membership, and the public database reset marker in a write transaction. It does not accept tenant IDs or fixture values from the request and never updates existing rows.
