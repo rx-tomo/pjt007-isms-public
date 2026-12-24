@@ -3,7 +3,7 @@ import type { GuideArticle } from '../types';
 export const ismsRequiredDocuments: GuideArticle = {
   slug: 'isms-required-documents',
   publishedAt: '2026-09-10',
-  updatedAt: '2026-10-09',
+  updatedAt: '2026-12-24',
   related: ['iso27001-certification-process', 'isms-risk-assessment', 'iso27001-annex-a-controls'],
   content: {
     ja: {
@@ -12,7 +12,7 @@ export const ismsRequiredDocuments: GuideArticle = {
       description:
         'ISO/IEC 27001で必要な文書を、規格本文が明示的に要求するものと、附属書Aの管理策に合わせて実務上整備することが多いものの2層に分けて一覧化。文書と記録の違い、文書体系、版数管理の要件までまとめて解説します。',
       lead:
-        'ISMSの文書は「規格本文が箇条ではっきり要求しているもの」と「附属書Aの管理策を運用するために実務上ほぼ必要になるもの」の2層に分けると整理しやすくなります。前者は数えられる範囲に収まり、後者は組織の規模やリスクによって増減します。この2層を混ぜたまま作り始めると、更新が追いつかない文書の山になりがちです。本記事では両者を一覧表で分け、文書と記録の違い、文書体系の作り方、文書管理の要件までを整理します。',
+        'まず[規格本文が求める文書と記録の一覧](#mandatory-documents)で、手元にあるものを確認します。次に、組織のリスクに応じて[附属書Aの管理策を運用する手順](#annex-a-procedures)を補います。',
       blocks: [
         {
           type: 'h2',
@@ -237,7 +237,7 @@ export const ismsRequiredDocuments: GuideArticle = {
       description:
         'ISO/IEC 27001 documents in two layers: the documented information the standard explicitly requires, and the policies teams build around Annex A controls.',
       lead:
-        'ISMS documentation is easier to plan when you split it into two layers: what the standard explicitly requires clause by clause, and what most organizations end up writing in order to operate the Annex A controls. The first layer is a countable list. The second grows or shrinks with your size and risk profile. Mixing the two is how small teams end up with a pile of policies nobody updates. This guide separates them into tables, then covers the difference between documents and records, how to structure the hierarchy, and the version and approval requirements that apply to the documents themselves.',
+        'Start with the [documents and records required by the standard](#mandatory-documents). Check what you already have, then add [procedures for Annex A controls](#annex-a-procedures) based on your risks.',
       blocks: [
         {
           type: 'h2',
@@ -460,7 +460,7 @@ export const ismsRequiredDocuments: GuideArticle = {
       description:
         '把ISO/IEC 27001所需文件分为标准正文明确要求的文件化信息，以及围绕附录A控制措施在实务中通常需要编制的制度两层，并说明文件与记录的区别、文件体系与版本管理要求。',
       lead:
-        '梳理ISMS文件时，把它分成两层会更清楚：一层是标准正文按条款明确要求的文件化信息，另一层是为运行附录A控制措施而在实务中几乎都会编制的制度与程序。前者数量有限且可以逐条核对，后者则随组织规模与风险状况增减。若把两层混在一起动手，很容易堆出一批无人更新的制度。本文用表格分别列出两层内容，并依次说明文件与记录的区别、文件体系的搭建方式，以及版本、审批等文件管理要求。',
+        '先对照[标准正文要求的文件和记录清单](#mandatory-documents)，确认已有的材料。再根据组织的风险补充[落实附录A控制措施所需的程序](#annex-a-procedures)。',
       blocks: [
         {
           type: 'h2',

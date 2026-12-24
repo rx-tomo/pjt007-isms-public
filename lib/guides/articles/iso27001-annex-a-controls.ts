@@ -28,7 +28,7 @@ const ZH_MARK = '★新增';
 export const iso27001AnnexAControls: GuideArticle = {
   slug: 'iso27001-annex-a-controls',
   publishedAt: '2026-09-11',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-24',
   related: ['isms-risk-assessment', 'isms-statement-of-applicability', 'isms-corrective-action-example'],
   content: {
     ja: {

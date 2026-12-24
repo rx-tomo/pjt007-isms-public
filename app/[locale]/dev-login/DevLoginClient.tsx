@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { demoReady, demoStarted, leaveDemoSelector } from '@/lib/guides/practiceEvents'
 import AuditCorrectiveDemoGuide from '@/components/demo/AuditCorrectiveDemoGuide'
 import { useParams, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -44,6 +45,12 @@ export default function DevLoginClient() {
     return () => { cancelled = true }
   }, [translate])
 
+  useEffect(() => {
+    if (status === 'loading') return
+    demoReady(params.locale, status === 'ready' && !!auditPersona)
+    return leaveDemoSelector
+  }, [status, auditPersona, params.locale])
+
   async function login(persona: PublicDemoPersona, redirectPath = persona.redirectPath, initializeAuditDemo = false) {
     setError(null)
     setActivePersonaId(persona.personaId)
@@ -63,6 +70,7 @@ export default function DevLoginClient() {
         const scenarioResponse = await fetch('/api/demo/audit-corrective-scenario', { method: 'POST', credentials: 'same-origin' })
         if (!scenarioResponse.ok) throw new Error(t('auditScenario.prepareError'))
       }
+      demoStarted(initializeAuditDemo)
       router.push(`/${params.locale}${redirectPath}`)
     } catch (loginError) {
       setError(loginError instanceof Error ? loginError.message : translate('loginError', 'userSelector.loadError'))
